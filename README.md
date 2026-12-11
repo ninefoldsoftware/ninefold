@@ -46,8 +46,10 @@ Update the `contact` section in `config.js`:
 contact: {
   phone: "YOUR_PHONE_NUMBER",
   phoneDisplay: "+91 XXXXX XXXXX",
+  whatsapp: "91XXXXXXXXXX", // international format, no + or spaces
+  whatsappMessage: "Hi, I'm interested in lead generation solutions for my business.",
   email: "your-email@example.com",
-  ctaMessage: "Ready to bring your idea to life? Let's talk.",
+  ctaMessage: "Ready to get more leads? Let's talk.",
 },
 ```
 
@@ -73,6 +75,7 @@ queryForm: {
 
 - Site name and tagline
 - Hero eyebrow/headline/subheadline and button labels
+- Contact options (Call / WhatsApp) and WhatsApp prefilled message
 - Services cards
 - Footer note
 

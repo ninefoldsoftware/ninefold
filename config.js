@@ -25,7 +25,7 @@ window.SITE_CONFIG = {
     headline: "Turn interest into real leads.",
     subheadline:
       "Ninefold builds smart lead generation solutions — from capture forms to conversion-focused pages — so your business gets more qualified enquiries.",
-    primaryCtaLabel: "Call Us",
+    primaryCtaLabel: "Contact Us",
     secondaryCtaLabel: "Email Us",
   },
 
@@ -77,6 +77,10 @@ window.SITE_CONFIG = {
   contact: {
     phone: "8420361178",
     phoneDisplay: "+91 84203 61178",
+    // WhatsApp number in international format without + or spaces (e.g. 918420361178).
+    // Leave empty to auto-derive from phone.
+    whatsapp: "918420361178",
+    whatsappMessage: "Hi, I'm interested in lead generation solutions for my business.",
     email: "ninefoldsoftworks@gmail.com",
     ctaMessage: "Ready to get more leads? Let's talk.",
   },

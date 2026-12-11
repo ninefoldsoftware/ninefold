@@ -76,18 +76,74 @@
   var email = (contact.email || "").toString().trim();
   var mailHref = email ? "mailto:" + email : "#";
 
+  // WhatsApp link (uses configured whatsapp number, or derives from phone)
+  var waRaw = (contact.whatsapp || phoneRaw || "").toString().replace(/[^\d]/g, "");
+  if (waRaw && waRaw.length === 10) {
+    // If a local 10-digit number was provided, assume country code is missing.
+    // Prefer setting contact.whatsapp in config.js for accuracy.
+    waRaw = "91" + waRaw;
+  }
+  var waText = (contact.whatsappMessage || "Hi, I'm interested in your lead generation solutions.").toString();
+  var waHref = waRaw ? "https://wa.me/" + waRaw + "?text=" + encodeURIComponent(waText) : "#";
+
   setText("contact-phone-text", contact.phoneDisplay || contact.phone);
+  setText("contact-whatsapp-text", contact.phoneDisplay ? ("WhatsApp: " + contact.phoneDisplay) : "Chat on WhatsApp");
   setText("contact-email-text", email);
   setText("contact-heading", contact.ctaMessage);
 
-  setHref("cta-primary", phoneHref);
   setHref("contact-phone", phoneHref);
+  setHref("contact-whatsapp", waHref);
   setHref("contact-email", mailHref);
+
+  // Contact menu options (primary CTA)
+  setHref("contact-option-call", phoneHref);
+  setHref("contact-option-whatsapp", waHref);
+  setText("contact-option-call-meta", contact.phoneDisplay || "Speak with us");
 
   // Secondary CTA goes to email if label indicates email, otherwise keeps #contact
   var secondary = document.getElementById("cta-secondary");
   if (secondary && hero.secondaryCtaLabel && /email/i.test(hero.secondaryCtaLabel)) {
     secondary.setAttribute("href", mailHref);
+  }
+
+  // Primary CTA: toggle Call / WhatsApp menu
+  var ctaPrimary = document.getElementById("cta-primary");
+  var contactMenu = document.getElementById("contact-menu");
+  var contactMenuWrap = document.getElementById("contact-menu-wrap");
+  function closeContactMenu() {
+    if (contactMenu) contactMenu.classList.remove("open");
+    if (ctaPrimary) ctaPrimary.setAttribute("aria-expanded", "false");
+  }
+  function openContactMenu() {
+    if (contactMenu) contactMenu.classList.add("open");
+    if (ctaPrimary) ctaPrimary.setAttribute("aria-expanded", "true");
+  }
+  if (ctaPrimary && contactMenu) {
+    ctaPrimary.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var isOpen = contactMenu.classList.contains("open");
+      if (isOpen) closeContactMenu(); else openContactMenu();
+    });
+
+    // Close when an option is chosen
+    contactMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        closeContactMenu();
+      });
+    });
+
+    // Close on outside click
+    document.addEventListener("click", function (e) {
+      if (contactMenuWrap && !contactMenuWrap.contains(e.target)) {
+        closeContactMenu();
+      }
+    });
+
+    // Close on Escape
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeContactMenu();
+    });
   }
 
   // Query form

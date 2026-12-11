@@ -9,9 +9,9 @@
   --ink: #1c1c1a;
   --muted: #5f5f5a;
   --line: #e6e3dd;
-  --accent: #2f5d50;
-  --accent-hover: #244a40;
-  --accent-soft: #e8efec;
+  --accent: #c0392b;
+  --accent-hover: #a93226;
+  --accent-soft: #fdeaea;
   --radius: 14px;
   --shadow: 0 8px 28px rgba(28, 28, 26, 0.06);
   --transition: 180ms ease;
@@ -35,6 +35,7 @@ body {
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 img {
@@ -153,7 +154,7 @@ ul {
 .hero {
   position: relative;
   padding: 96px 0 72px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .hero-inner {
@@ -220,7 +221,7 @@ ul {
 .btn-primary {
   background: var(--accent);
   color: #fff;
-  box-shadow: 0 4px 14px rgba(47, 93, 80, 0.18);
+  box-shadow: 0 4px 14px rgba(192, 57, 43, 0.18);
 }
 
 .btn-primary:hover {
@@ -255,7 +256,7 @@ ul {
   right: -80px;
   width: 520px;
   height: 520px;
-  background: radial-gradient(circle, rgba(47, 93, 80, 0.1) 0%, rgba(47, 93, 80, 0) 70%);
+  background: radial-gradient(circle, rgba(192, 57, 43, 0.1) 0%, rgba(192, 57, 43, 0) 70%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -412,7 +413,7 @@ ul {
 
 .dot:nth-child(1) { background: #e8c9c5; }
 .dot:nth-child(2) { background: #eadfbe; }
-.dot:nth-child(3) { background: #cfe0d6; }
+.dot:nth-child(3) { background: #f0d6d4; }
 
 .mock-url {
   margin-left: 10px;
@@ -460,7 +461,7 @@ ul {
 .mock-btn {
   width: 90px;
   height: 32px;
-  background: #d5e2dc;
+  background: #f2dedd;
   border-radius: 7px;
   margin-top: 18px;
 }
@@ -474,7 +475,7 @@ ul {
 .mock-icon {
   width: 28px;
   height: 28px;
-  background: #e8efec;
+  background: #fdeaea;
   border-radius: 7px;
   margin-bottom: 12px;
 }
@@ -493,7 +494,7 @@ ul {
 }
 
 .contact-inner {
-  max-width: 760px;
+  max-width: 900px;
   margin: 0 auto;
   text-align: center;
 }
@@ -504,7 +505,7 @@ ul {
 
 .contact-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 20px;
   text-align: left;
 }
@@ -524,7 +525,7 @@ ul {
 .contact-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow);
-  border-color: #cfdad6;
+  border-color: #ead2cf;
 }
 
 .contact-icon {
@@ -771,8 +772,8 @@ ul {
 }
 
 .field-input:focus {
-  border-color: #7fa79a;
-  box-shadow: 0 0 0 4px rgba(47, 93, 80, 0.08);
+  border-color: #e6a19a;
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.08);
   background: #fff;
 }
 
@@ -834,5 +835,99 @@ ul {
 @media (max-width: 420px) {
   .query-card {
     padding: 22px;
+  }
+}
+
+/* Contact options dropdown */
+.contact-menu-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.btn-caret {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+  opacity: 0.9;
+}
+
+.contact-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 240px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(28, 28, 26, 0.12);
+  display: none;
+  z-index: 20;
+}
+
+.contact-menu.open {
+  display: block;
+}
+
+.contact-menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 12px;
+  border-radius: 9px;
+  color: var(--ink);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.contact-menu-item:hover,
+.contact-menu-item:focus-visible {
+  background: #f5f6f4;
+  outline: none;
+}
+
+.contact-menu-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 8px;
+}
+
+.contact-menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact-menu-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.contact-menu-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+@media (max-width: 720px) {
+  .contact-menu-wrap {
+    width: 100%;
+  }
+  .contact-menu-wrap .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .contact-menu {
+    width: 100%;
+    min-width: 0;
   }
 }
