@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ninefold — Lead generation solutions that help your business capture and convert more enquiries." />
+  <title>Ninefold | Lead Generation Solutions</title>
+  <!-- Favicon hook: updated from config.js -->
+  <link id="favicon-link" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' x='2' font-size='28'%3E%E2%97%86%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Ninefold home">
+        <img id="brand-logo" class="brand-logo" alt="" hidden />
+        <span id="brand-name" class="brand-name">Ninefold</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#enquiry">Get leads</a>
+        <a href="#services">Solutions</a>
+        <a href="#work">Why Us</a>
+        <a href="#contact" class="nav-cta">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-inner">
+          <p id="hero-eyebrow" class="eyebrow">Lead generation solutions</p>
+          <h1 id="hero-headline">Turn interest into real leads.</h1>
+          <p id="hero-subheadline" class="hero-sub">
+            Ninefold builds smart lead generation solutions — from capture forms to conversion-focused pages — so your business gets more qualified enquiries.
+          </p>
+          <div class="hero-actions">
+            <a id="cta-primary" class="btn btn-primary" href="#">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span id="cta-primary-label">Call Us</span>
+            </a>
+            <a id="cta-secondary" class="btn btn-secondary" href="#contact">
+              <span id="cta-secondary-label">Email Us</span>
+            </a>
+          </div>
+          <p class="hero-trust">Simple process. Honest work. Built around growth.</p>
+        </div>
+
+        <!-- Query / lead form (open-source friendly, static-site compatible) -->
+        <div class="hero-form-wrap" id="enquiry">
+          <div class="query-card">
+            <p class="query-kicker">Quick enquiry</p>
+            <h2 id="query-title">Get a free enquiry</h2>
+            <p id="query-subtitle" class="query-subtitle">Share a few details and we'll get back to you soon.</p>
+            <form id="query-form" class="query-form" novalidate>
+              <label class="field">
+                <span id="query-name-label" class="field-label">Your name</span>
+                <input id="query-name" class="field-input" type="text" name="name" autocomplete="name" placeholder="Your name" />
+              </label>
+              <label class="field">
+                <span id="query-contact-label" class="field-label">Phone or email</span>
+                <input id="query-contact" class="field-input" type="text" name="contact" autocomplete="email" placeholder="How can we reach you?" />
+              </label>
+              <label class="field">
+                <span id="query-message-label" class="field-label">What do you need help with?</span>
+                <textarea id="query-message" class="field-input field-textarea" name="message" rows="4" placeholder="e.g. I want more leads for my business..." required></textarea>
+              </label>
+              <!-- Honeypot for spam bots (used when endpoint is configured) -->
+              <input type="text" name="_gotcha" id="query-gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button id="query-submit" type="submit" class="btn btn-primary btn-block">Send enquiry</button>
+              <p id="query-status" class="form-status" role="status" aria-live="polite"></p>
+              <p class="form-note">No spam. Your details are only used to respond to your enquiry.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What we do</p>
+          <h2>Solutions built to bring you leads.</h2>
+          <p class="section-lead">We create practical lead generation systems that help the right people find you and reach out.</p>
+        </div>
+        <div id="services-grid" class="services-grid">
+          <!-- Populated from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us / Showcase -->
+    <section id="work" class="section section-alt">
+      <div class="container why-layout">
+        <div class="why-copy">
+          <p class="eyebrow">Why Ninefold</p>
+          <h2>Built for businesses that want real enquiries.</h2>
+          <p class="section-lead">
+            A good-looking online presence is nice — but results matter. We focus on making it easy for the right customers to discover you and get in touch.
+          </p>
+          <ul class="check-list">
+            <li>
+              <span class="check" aria-hidden="true">&#10003;</span>
+              <span><strong>Lead-focused</strong> — every detail is designed to drive enquiries.</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">&#10003;</span>
+              <span><strong>Simple for customers</strong> — clear messaging and easy ways to reach you.</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">&#10003;</span>
+              <span><strong>Practical &amp; honest</strong> — solutions that fit your business, not fluff.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="why-card">
+          <div class="mock-browser">
+            <div class="mock-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="mock-url">yourbusiness.com/get-leads</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-hero-block">
+                <div class="mock-line mock-line-lg"></div>
+                <div class="mock-line mock-line-md"></div>
+                <div class="mock-btn"></div>
+              </div>
+              <div class="mock-cols">
+                <div class="mock-col"><div class="mock-icon"></div><div class="mock-line"></div><div class="mock-line mock-line-sm"></div></div>
+                <div class="mock-col"><div class="mock-icon"></div><div class="mock-line"></div><div class="mock-line mock-line-sm"></div></div>
+                <div class="mock-col"><div class="mock-icon"></div><div class="mock-line"></div><div class="mock-line mock-line-sm"></div></div>
+              </div>
+            </div>
+          </div>
+          <p class="mock-caption">A simple flow that turns visitors into enquiries.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section id="contact" class="section contact-section">
+      <div class="container contact-inner">
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact-heading">Ready to get more leads? Let's talk.</h2>
+        <p class="section-lead">Reach out for a free, no-pressure chat about how we can bring you more enquiries.</p>
+        <div class="contact-cards">
+          <a id="contact-phone" class="contact-card" href="#">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Call us</p>
+              <p id="contact-phone-text" class="contact-value">Phone number</p>
+            </div>
+          </a>
+          <a id="contact-email" class="contact-card" href="#">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <p class="contact-label">Email us</p>
+              <p id="contact-email-text" class="contact-value">Email address</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand"><span id="footer-name">Ninefold</span> <span class="footer-sep">&middot;</span> <span id="footer-note">Crafted with care.</span></p>
+      <p class="footer-copy">&copy; <span id="footer-year"></span> <span id="footer-name-2">Ninefold</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Place your logo and favicon files in this folder.
+Then update the paths in config.js (logo.src and favicon).
